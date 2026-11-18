@@ -49,11 +49,15 @@ the cost of getting it wrong.
 
 **[paramo-thesis-summary](https://github.com/innerhaze/paramo-thesis-summary)**
 Whether connectivity between Andean páramo fragments, which shifted through the
-Pleistocene, can still be read in how Espeletiinae lineages diverged. It can: historical
-connectivity explains divergence better than straight-line distance once patches are far
-apart. Movement-cost surfaces from elevation and a paleoclimatic reconstruction, graph
-metrics in Graphab across nineteen habitat configurations, a generalised dissimilarity
-model in R. Links out to four repositories holding the code for each step.
+Pleistocene, can still be read in how Espeletiinae lineages diverged. It can:
+historical connectivity explains divergence better than straight-line distance
+once patches are far apart. No established method existed for the question, so I
+built one. Movement-cost surfaces from elevation and a paleoclimatic
+reconstruction, graph metrics in Graphab across nineteen habitat configurations,
+driven from R so they ran unattended. The generalised dissimilarity model would
+not accept distance matrices as predictors, which is what connectivity produces,
+so each index went in through an NMDS embedding instead. Links out to four
+repositories holding the code for each step.
 
 ---
 
