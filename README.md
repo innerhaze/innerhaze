@@ -30,6 +30,13 @@ independent deterministic check that re-derives the decision from the numbers, a
 sampling audit that halts the batch on disagreement. Includes why a confidence
 threshold does not solve this, and when to replace the model with a static rule.
 
+**[compiled-context-patterns](https://github.com/innerhaze/compiled-context-patterns)**
+The other half of that write path: what the model is shown before it answers.
+The brief is compiled per entity from the database and the registries instead
+of written per run, and the ranking of conflicting evidence is stated inside
+it, so a verified domain outranking a wrong-looking name is a decision taken
+upstream. Also when a second model counts as corroboration and when it does not.
+
 **[domain-rules-as-config](https://github.com/innerhaze/domain-rules-as-config)**
 Expert judgment written down as executable configuration instead of living in one
 person's head. Rule registries that carry their own rationale, market context as
