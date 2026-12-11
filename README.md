@@ -4,8 +4,10 @@ I work on the quality side of commercial location data: deciding whether a datas
 can answer the question someone is asking, and building the checks that make that
 answer hold.
 
-Most of what I build at work is private. What is here is the method, rewritten
-from scratch against synthetic data so it can be read and run.
+Every repository here runs on synthetic data. You can install it, run the command
+in the README, and change a rule to watch the result change. I rebuilt each method
+from zero, because the production code is private. The decisions are the same ones
+I made at work.
 
 ---
 
@@ -13,7 +15,7 @@ from scratch against synthetic data so it can be read and run.
 
 **[mobility-catchment-analysis](https://github.com/innerhaze/mobility-catchment-analysis)**
 Where a store's customers come from, and how to tell staff from customers in device
-data with nothing labelled. Compares a fixed H3 grid against convex and concave hulls
+data with nothing labeled. Compares a fixed H3 grid against convex and concave hulls
 fitted to the observed points, and explains why the grid imposes a shape the data does
 not have. Runnable reproduction with synthetic pings, three figures and an interactive
 map.
@@ -36,7 +38,6 @@ The brief is compiled per entity from the database and the registries instead
 of written per run, and the ranking of conflicting evidence is stated inside
 it, so a verified domain outranking a wrong-looking name is a decision taken
 upstream. Also when a second model counts as corroboration and when it does not.
-
 **[domain-rules-as-config](https://github.com/innerhaze/domain-rules-as-config)**
 Expert judgment written down as executable configuration instead of living in one
 person's head. Rule registries that carry their own rationale, market context as
@@ -60,8 +61,8 @@ Pleistocene, can still be read in how Espeletiinae lineages diverged. It can:
 historical connectivity explains divergence better than straight-line distance
 once patches are far apart. No established method existed for the question, so I
 built one. Movement-cost surfaces from elevation and a paleoclimatic
-reconstruction, graph metrics in Graphab across nineteen habitat configurations,
-driven from R so they ran unattended. The generalised dissimilarity model would
+reconstruction, graph metrics in Graphab across one habitat configuration per 100 m band of
+treeline position, driven from R so they ran unattended. The generalized dissimilarity model would
 not accept distance matrices as predictors, which is what connectivity produces,
 so each index went in through an NMDS embedding instead. Links out to four
 repositories holding the code for each step.
@@ -70,20 +71,29 @@ repositories holding the code for each step.
 
 ## Where this comes from
 
-Two years as the pre-sales data analyst at a location-data company. A prospective
-customer would ask, through the sales team, whether our data could answer their
-question: coverage of a brand in a market, a category across countries, where a
-store's customers come from. I decided whether it could, produced the sample or the
-analysis that answered it, and set the standard for whether it shipped.
+Two years as a data quality engineer on the pre-sales side of a location-data
+company, in Python, SQL and PostgreSQL with PostGIS.
 
-That ran to roughly 126 sample intakes across more than a dozen markets in North
-America, Europe, Asia, Latin America and the Middle East. After a year and a half of
-doing the audits by hand I automated them, and ended up sole author of that pipeline.
-It was one thread of the role, not the role.
+The longest-running system I owned was the validation that runs before a client
+opens an export: fifteen months, three codebases, a repository migration in
+between. I wrote three of its five layers, plus the orchestrator, the command line
+interface and the criteria manager, and I extended the two layers that pre-dated me.
+Then I automated the audit work I had been doing by hand. I was the only author of
+that pipeline. An agent runs it end to end, and the model's own judgment in it comes
+to 480 lines out of 43,731. The rest is the harness that decides when to believe the
+model. The pipeline reaches the database through typed tools on its own MCP server.
 
-The longest-running system I owned was the validation that runs before a client opens
-an export: fifteen months, three codebases, a repository migration in between. I wrote three
-of its five layers and extended the two that were already there.
+I also wrote the domain rules down as configuration: an inventory of 66 audit
+specifications for more than a dozen markets, in version-controlled YAML. The checks
+read those files, so the rules do not live in my head.
+
+Two modeling problems came through the same door. I separated staff from customers
+in device pings with nothing labeled, and I fitted catchment geometry with no
+criterion for the right shape. The repositories above hold both methods.
+
+Requests arrived through the sales team, which owned the customer relationship. I
+decided what the data could support, produced the sample or the analysis, and
+nothing shipped until it passed my checks.
 
 ---
 
@@ -91,9 +101,8 @@ of its five layers and extended the two that were already there.
 
 A biologist, Universidad de Antioquia. The thesis above is where the habits came
 from: a number that looks plausible is not the same as a number that is right. It was
-the last thing I did before the location-data work. The four repositories it links to
-are the code for each step: the only substantial code here that is not a synthetic
-reproduction.
+the last thing I did before the location-data work. The four repositories it links to hold the
+code for each step.
 
 Georeferencing for a university entomological collection in 2023, during the degree,
 was my first paid work with spatial data.
@@ -102,7 +111,7 @@ was my first paid work with spatial data.
 
 ## Tools
 
-`Python` `SQL` `R` · `PostGIS` `Shapely` `GeoPandas` `H3` `alphashape` `OSMnx` `QGIS` `Graphab` · `pandas` `Polars` `NumPy` `SciPy` · `pytest` `Git`
+`Python` `SQL` `R` · `PostgreSQL` `PostGIS` `Shapely` `GeoPandas` `H3` `alphashape` `OSMnx` `QGIS` `Graphab` · `pandas` `Polars` `NumPy` `SciPy` · `FastMCP` `Pydantic` `Anthropic API` · `pytest` `Git`
 
 ---
 
